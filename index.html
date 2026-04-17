@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2C221F">
+    <title>Fabis Laços | E-commerce Premium Infantil</title>
+    
+    <!-- Fontes Editoriais -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        fabis: {
+                            gold: '#a46e54',
+                            goldLight: '#c29079',
+                            dark: '#2C221F',
+                            light: '#FDFBF9',
+                            sand: '#EFEBE6',
+                            text: '#5A4F4A',
+                            muted: '#8A7F7A',
+                            sale: '#8B0000'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-in-right': 'slideInRight 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+                        'slide-in-top': 'slideInTop 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+                        'fade-out': 'fadeOut 0.5s forwards',
+                        'fade-in': 'fadeIn 1s ease-in-out forwards',
+                        'scale-up': 'scale-up 20s ease-out forwards',
+                        'marquee': 'marquee 40s linear infinite',
+                    },
+                    keyframes: {
+                        'scale-up': {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(100%)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        slideInTop: {
+                            '0%': { transform: 'translateY(-20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        fadeOut: {
+                            '0%': { opacity: '1' },
+                            '100%': { opacity: '0', visibility: 'hidden' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar Premium */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d4c3b3; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a46e54; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Utilitários de Animação e Menus */
+        .menu-open { transform: translateY(0%); visibility: visible; opacity: 1; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .menu-closed { transform: translateY(-100%); visibility: hidden; opacity: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        .cart-open { transform: translateX(0%); visibility: visible; opacity: 1; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .cart-closed { transform: translateX(100%); visibility: hidden; opacity: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .checkout-open { transform: translateX(0%); visibility: visible; opacity: 1; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .checkout-closed { transform: translateX(100%); visibility: hidden; opacity: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .search-open { transform: translateY(0%); opacity: 1; pointer-events: auto; }
+        .search-closed { transform: translateY(-20px); opacity: 0; pointer-events: none; }
+
+        /* Reveal on Scroll */
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* Mega Menu Hover */
+        .mega-menu-content { opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; }
+        .group:hover .mega-menu-content { opacity: 1; visibility: visible; transform: translateY(0); }
+
+        /* Toast Container */
+        #toast-container { position: fixed; top: 80px; right: 20px; z-index: 100; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast { pointer-events: auto; }
+
+        /* Formulários Premium */
+        .input-premium {
+            width: 100%;
+            background-color: transparent;
+            border-bottom: 1px solid #EFEBE6;
+            padding: 0.875rem 0;
+            font-size: 1rem;
+            color: #2C221F;
+            transition: border-color 0.3s;
+            border-radius: 0;
+        }
+        .input-premium:focus {
+            outline: none;
+            border-bottom-color: #a46e54;
+        }
+        .input-premium::placeholder {
+            color: #8A7F7A;
+            opacity: 0.6;
+            font-size: 0.875rem;
+        }
+
+        * { -webkit-tap-highlight-color: transparent; }
+        select { -webkit-appearance: none; appearance: none; }
+        
+        /* Truncate para Product Cards */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        /* Preloader Animation */
+        @keyframes slideRight {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Iframe Instagram Fix */
+        .instagram-embed-wrapper iframe {
+            border: none !important;
+            border-radius: 12px;
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="bg-fabis-light font-sans text-fabis-dark overflow-x-hidden antialiased selection:bg-fabis-gold selection:text-white">
+
+    <!-- PRELOADER LUXUOSO -->
+    <div id="preloader" class="fixed inset-0 bg-fabis-light z-[100] flex flex-col items-center justify-center transition-opacity duration-1000 ease-in-out">
+        <img src="logo.png" alt="Logo" class="h-16 md:h-24 w-auto object-contain animate-bounce mb-4 drop-shadow-md" onerror="this.style.display='none'">
+        <span class="font-serif font-medium text-3xl md:text-5xl text-fabis-gold tracking-[0.2em] uppercase animate-pulse text-center px-4">Fabis Laços</span>
+        <span class="text-[8px] tracking-[0.5em] text-fabis-dark uppercase font-light mt-2 mb-8">Maison de Couture</span>
+        <div class="w-24 h-[1px] bg-fabis-sand relative overflow-hidden">
+            <div class="absolute inset-0 bg-fabis-gold w-full animate-[slideRight_1.5s_ease-in-out_infinite]"></div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container"></div>
+
+    <!-- OVERLAY ESCURO GERAL -->
+    <div id="page-overlay" class="fixed inset-0 bg-fabis-dark/60 z-40 hidden opacity-0 transition-opacity duration-500 backdrop-blur-sm cursor-pointer"></div>
+
+    <!-- UTILITY TOP BAR -->
+    <div class="bg-fabis-dark text-[#E3DCD3] text-[8px] md:text-[9px] py-2 px-4 sm:px-8 flex justify-between items-center tracking-[0.2em] uppercase font-light z-40 relative">
+        <div class="hidden sm:flex items-center gap-6">
+            <button class="flex items-center gap-2 hover:text-white transition-colors group relative p-1">
+                <i data-lucide="globe" class="w-3 h-3"></i> BR / BRL
+            </button>
+            <span class="opacity-30">|</span>
+            <button class="hover:text-fabis-goldLight transition-colors p-1 flex items-center gap-1.5 font-bold" onclick="toggleLeadModal()">
+                <i data-lucide="star" class="w-3 h-3 text-fabis-goldLight"></i> Concierge VIP
+            </button>
+        </div>
+        <div class="w-full sm:w-auto text-center tracking-[0.2em] md:tracking-[0.3em] font-medium text-white/90">
+            Últimas peças da Coleção • Frete Cortesia > R$ 299
+        </div>
+        <div class="hidden sm:flex items-center gap-6">
+            <button class="hover:text-white transition-colors flex items-center gap-2 p-1" onclick="document.getElementById('localizacao').scrollIntoView({behavior: 'smooth'})"><i data-lucide="map-pin" class="w-3 h-3"></i> Nossas Boutiques</button>
+        </div>
+    </div>
+
+    <!-- HEADER LUXURY E-COMMERCE -->
+    <header id="main-header" class="fixed w-full z-30 transition-all duration-500 bg-transparent py-3 md:py-5 top-0 md:top-[32px]">
+        <div class="max-w-[95rem] mx-auto px-5 sm:px-6 lg:px-12">
+            <div class="flex justify-between items-center h-14 md:h-16">
+                
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex flex-1 space-x-10 items-center">
+                    <a href="#" class="text-fabis-dark hover:text-fabis-gold text-[10px] uppercase tracking-[0.3em] font-medium transition-colors relative group py-4">
+                        Novidades
+                        <span class="absolute bottom-2 left-0 w-0 h-[1px] bg-fabis-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    
+                    <!-- Mega Menu Trigger -->
+                    <div class="relative group py-4">
+                        <a href="#" class="text-fabis-dark group-hover:text-fabis-gold text-[10px] uppercase tracking-[0.3em] font-medium transition-colors flex items-center gap-1">
+                            Coleções <i data-lucide="chevron-down" class="w-3 h-3 transition-transform group-hover:rotate-180"></i>
+                            <span class="absolute bottom-2 left-0 w-0 h-[1px] bg-fabis-gold transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <div class="mega-menu-content absolute top-full left-0 w-[400px] bg-white shadow-2xl border border-fabis-sand p-8 flex gap-12 z-50 rounded-b-md">
+                            <div>
+                                <h4 class="font-serif text-fabis-dark mb-4 text-lg">Prêt-à-Porter</h4>
+                                <ul class="space-y-3 font-light text-xs text-fabis-text">
+                                    <li><a href="javascript:void(0)" class="hover:text-fabis-gold transition-colors block" onclick="filtrarPelaCategoria('vestido')">Para Meninas</a></li>
+                                    <li><a href="javascript:void(0)" class="hover:text-fabis-gold transition-colors block" onclick="filtrarPelaCategoria('conjunto')">Para Meninos</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-serif text-fabis-dark mb-4 text-lg">Destaques</h4>
+                                <ul class="space-y-3 font-light text-xs text-fabis-text">
+                                    <li><a href="javascript:void(0)" class="hover:text-fabis-gold transition-colors block" onclick="filtrarPelaCategoria('laço')">Laços Premium</a></li>
+                                    <li><a href="javascript:void(0)" class="hover:text-fabis-gold transition-colors block" onclick="filtrarPelaCategoria('sapato')">Sapatos Mágicos</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex-1 flex items-center">
+                    <button id="menu-btn" class="text-fabis-dark hover:text-fabis-gold transition-colors p-2 -ml-2 rounded-md active:bg-white/10 z-[60]">
+                        <i data-lucide="menu" id="menu-icon" class="w-6 h-6 md:w-7 md:h-7" stroke-width="1.2"></i>
+                    </button>
+                </div>
+
+                <!-- Logo Centralizado -->
+                <div class="flex-shrink-0 flex flex-col items-center justify-center cursor-pointer mix-blend-difference text-white lg:mix-blend-normal lg:text-fabis-dark transition-colors duration-500" id="header-logo">
+                    <img src="logo.png" alt="Logo Fabis Laços" class="h-8 md:h-12 w-auto object-contain mb-1" onerror="this.style.display='none'">
+                    <span class="font-serif font-medium text-2xl md:text-3xl lg:text-[32px] text-fabis-gold tracking-[0.15em] uppercase drop-shadow-md lg:drop-shadow-none leading-none">
+                        Fabis Laços
+                    </span>
+                    <span class="text-[6px] md:text-[8px] tracking-[0.4em] md:tracking-[0.5em] text-fabis-dark uppercase font-light mt-1 drop-shadow-md lg:drop-shadow-none" id="header-subtitle">
+                        Maison de Couture
+                    </span>
+                </div>
+
+                <!-- Icons (E-commerce Focus) -->
+                <div class="flex-1 flex justify-end items-center space-x-4 md:space-x-8">
+                    <!-- Botão de Cadastro VIP -->
+                    <button id="login-btn" onclick="toggleLeadModal()" class="text-fabis-dark hover:text-fabis-gold transition-colors hidden md:flex items-center gap-2 p-2 relative" title="Acesso VIP">
+                        <i data-lucide="user" class="w-5 h-5" stroke-width="1.2"></i>
+                    </button>
+                    
+                    <!-- Botão da Lista de Desejos -->
+                    <button id="wishlist-btn" class="text-fabis-dark hover:text-fabis-gold transition-colors p-2 relative" title="Lista de Desejos">
+                        <i data-lucide="heart" class="w-5 h-5" stroke-width="1.2"></i>
+                        <span id="wishlist-badge" class="absolute top-1 right-1 bg-fabis-sale text-white text-[7px] font-bold rounded-full h-3.5 w-3.5 flex items-center justify-center hidden">0</span>
+                    </button>
+                    
+                    <!-- Botão do Carrinho -->
+                    <button id="cart-btn" class="text-fabis-dark hover:text-fabis-gold transition-colors relative flex items-center gap-3 p-2 -mr-2 md:mr-0 group cursor-pointer active:scale-95 z-[60]">
+                        <span class="hidden lg:block text-[10px] uppercase tracking-[0.2em] font-medium group-hover:text-fabis-gold transition-colors">Sacola</span>
+                        <div class="relative">
+                            <i data-lucide="shopping-bag" class="w-5 h-5" stroke-width="1.2"></i>
+                            <span id="cart-badge" class="absolute -top-1.5 -right-2 bg-fabis-dark text-fabis-light text-[8px] font-bold rounded-full h-4 w-4 flex items-center justify-center shadow-md hidden transition-transform duration-300">0</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU FULLSCREEN -->
+    <div id="mobile-menu" class="fixed inset-0 bg-fabis-light z-40 transform -translate-y-full opacity-0 invisible transition-all duration-500 ease-in-out pt-24">
+        <div class="flex flex-col h-full justify-between p-6 md:p-8 pb-10 mt-4">
+            <div class="flex flex-col space-y-6">
+                <a href="javascript:void(0)" onclick="filtrarPelaCategoria('vestido'); toggleMenu();" class="text-3xl font-serif font-light text-fabis-dark hover:text-fabis-gold transition-colors">Vestidos</a>
+                <a href="javascript:void(0)" onclick="filtrarPelaCategoria('conjunto'); toggleMenu();" class="text-3xl font-serif font-light text-fabis-dark hover:text-fabis-gold transition-colors">Conjuntos</a>
+                <a href="javascript:void(0)" onclick="filtrarPelaCategoria('laço'); toggleMenu();" class="text-3xl font-serif font-light text-fabis-dark hover:text-fabis-gold transition-colors">Laços Exclusivos</a>
+            </div>
+            <div class="border-t border-fabis-sand pt-6 flex flex-col gap-5">
+                <a href="javascript:void(0)" onclick="toggleLeadModal(); toggleMenu();" class="text-[11px] tracking-[0.3em] uppercase text-fabis-gold font-bold transition-colors flex items-center gap-4 py-2"><i data-lucide="star" class="w-5 h-5" stroke-width="1.5"></i> Cadastre-se VIP</a>
+                <a href="javascript:void(0)" onclick="toggleWishlist(); toggleMenu();" class="text-[11px] tracking-[0.3em] uppercase text-fabis-muted hover:text-fabis-dark transition-colors flex items-center gap-4 py-2"><i data-lucide="heart" class="w-5 h-5" stroke-width="1.5"></i> Lista de Desejos</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CADASTRO (LEAD CAPTURE - Exclusividade) -->
+    <div id="lead-modal" class="fixed inset-0 z-[70] hidden flex-col items-center justify-center p-4">
+        <div class="absolute inset-0 bg-fabis-dark/60 backdrop-blur-sm" id="lead-overlay" onclick="toggleLeadModal()"></div>
+        <div class="relative bg-fabis-light w-full max-w-md p-8 md:p-10 rounded-xl shadow-2xl transform transition-all duration-500 scale-95 opacity-0" id="lead-modal-content">
+            <button onclick="toggleLeadModal()" class="absolute top-4 right-4 text-fabis-muted hover:text-fabis-dark p-2"><i data-lucide="x" class="w-5 h-5"></i></button>
+            
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 bg-fabis-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="star" class="w-6 h-6 text-fabis-gold fill-fabis-gold"></i>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-serif text-fabis-dark leading-tight">Lista VIP Maison</h3>
+                <p class="text-sm text-fabis-muted mt-2 font-light">As nossas coleções esgotam rapidamente. Junte-se à lista VIP para acesso antecipado e benefícios exclusivos.</p>
+            </div>
+
+            <form id="lead-form" class="space-y-5">
+                <div>
+                    <input type="text" id="lead-nome" required placeholder="Nome Completo" class="input-premium">
+                </div>
+                <div>
+                    <input type="tel" id="lead-whatsapp" required placeholder="WhatsApp (com DDD)" class="input-premium">
+                </div>
+                <div>
+                    <input type="email" id="lead-email" required placeholder="Seu melhor E-mail" class="input-premium">
+                </div>
+                <button type="submit" id="submit-lead-btn" class="w-full bg-fabis-dark text-white uppercase tracking-[0.2em] text-[11px] py-4 mt-4 hover:bg-fabis-gold transition-colors font-bold flex justify-center items-center gap-3 shadow-lg rounded-sm active:scale-[0.98]">
+                    Garantir Acesso Exclusivo
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SLIDE-OUT CART -->
+    <div id="cart-drawer" class="fixed top-0 right-0 w-full sm:w-[400px] md:w-[450px] h-full bg-fabis-light z-50 shadow-2xl transform translate-x-full opacity-0 invisible transition-all duration-500 ease-in-out flex flex-col">
+        <!-- Cart Header -->
+        <div class="flex justify-between items-center p-5 md:p-6 border-b border-fabis-sand bg-white">
+            <h3 class="font-serif text-xl md:text-2xl text-fabis-dark flex items-center gap-3">
+                Sua Sacola <span id="cart-count-header" class="text-sm font-sans text-fabis-muted font-light mt-1">(0 itens)</span>
+            </h3>
+            <button id="close-cart-btn" class="text-fabis-muted hover:text-fabis-dark transition-colors p-2 rounded-full hover:bg-fabis-sand active:scale-95">
+                <i data-lucide="x" class="w-5 h-5" stroke-width="1.5"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items Container -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 md:p-6 space-y-4 bg-fabis-light">
+            <div id="empty-cart-msg" class="h-full flex flex-col items-center justify-center text-center opacity-50">
+                <i data-lucide="shopping-bag" class="w-10 h-10 md:w-12 md:h-12 mb-4 text-fabis-muted" stroke-width="1"></i>
+                <p class="text-sm md:text-base font-serif text-fabis-dark mb-2">Sua sacola está vazia.</p>
+                <p class="text-[9px] md:text-[10px] uppercase tracking-widest text-fabis-muted">Descubra nossas coleções exclusivas.</p>
+            </div>
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-5 md:p-6 bg-white border-t border-fabis-sand shadow-[0_-10px_30px_rgba(0,0,0,0.03)] pb-8 sm:pb-6">
+            <div class="flex justify-between items-center mb-4 text-sm text-fabis-dark font-medium tracking-wide">
+                <span class="uppercase text-[10px] tracking-widest text-fabis-muted">Subtotal</span>
+                <span id="cart-subtotal" class="font-bold text-lg">R$ 0,00</span>
+            </div>
+            <button id="checkout-online-btn" class="w-full bg-fabis-dark text-fabis-light uppercase tracking-[0.2em] text-[10px] md:text-[11px] py-4 hover:bg-fabis-gold transition-colors font-bold flex justify-center items-center gap-2 opacity-50 cursor-not-allowed rounded-sm shadow-md" disabled>
+                <i data-lucide="lock" class="w-4 h-4"></i> Finalizar Compra Segura
+            </button>
+        </div>
+    </div>
+
+    <!-- WISHLIST DRAWER -->
+    <div id="wishlist-drawer" class="fixed top-0 right-0 w-full sm:w-[400px] md:w-[450px] h-full bg-fabis-light z-50 shadow-2xl transform translate-x-full opacity-0 invisible transition-all duration-500 ease-in-out flex flex-col">
+        <div class="flex justify-between items-center p-5 md:p-6 border-b border-fabis-sand bg-white">
+            <h3 class="font-serif text-xl md:text-2xl text-fabis-dark flex items-center gap-3">
+                <i data-lucide="heart" class="w-5 h-5 text-fabis-sale fill-fabis-sale"></i> Meus Desejos
+            </h3>
+            <button id="close-wishlist-btn" class="text-fabis-muted hover:text-fabis-dark transition-colors p-2 rounded-full hover:bg-fabis-sand active:scale-95">
+                <i data-lucide="x" class="w-5 h-5" stroke-width="1.5"></i>
+            </button>
+        </div>
+        
+        <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-5 md:p-6 space-y-4 bg-fabis-light">
+            <div id="empty-wishlist-msg" class="h-full flex flex-col items-center justify-center text-center opacity-50">
+                <i data-lucide="heart" class="w-10 h-10 md:w-12 md:h-12 mb-4 text-fabis-muted" stroke-width="1"></i>
+                <p class="text-sm md:text-base font-serif text-fabis-dark mb-2">Sem desejos por agora.</p>
+                <p class="text-[9px] md:text-[10px] uppercase tracking-widest text-fabis-muted">Salve as suas peças favoritas aqui.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA DE CHECKOUT NATIVA -->
+    <div id="checkout-drawer" class="fixed top-0 right-0 w-full h-full bg-fabis-light z-[60] shadow-2xl transform translate-x-full opacity-0 invisible transition-all duration-500 ease-in-out flex flex-col">
+        <!-- Header -->
+        <div class="p-4 md:p-6 border-b border-fabis-sand bg-white flex justify-center">
+            <div class="w-full max-w-4xl flex justify-between items-center px-2">
+                <div>
+                    <h3 class="font-serif text-xl md:text-2xl text-fabis-dark flex items-center gap-2 md:gap-3">Finalizar Pedido</h3>
+                    <p class="text-[9px] md:text-[10px] uppercase tracking-widest text-fabis-gold font-bold mt-1">Ambiente 100% Seguro</p>
+                </div>
+                <button id="close-checkout-btn" class="text-fabis-muted hover:text-fabis-dark transition-colors p-2 rounded-full hover:bg-fabis-sand active:scale-95">
+                    <i data-lucide="x" class="w-5 h-5 md:w-6 md:h-6" stroke-width="1.5"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Form Container -->
+        <div class="flex-1 overflow-y-auto p-5 md:p-10 bg-white no-scrollbar flex justify-center pb-24">
+            <div class="w-full max-w-4xl px-2">
+                <form id="checkout-form" class="space-y-8 md:space-y-10">
+                    <!-- Secção: Dados Pessoais -->
+                    <div>
+                        <h4 class="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.2em] text-fabis-dark mb-4 flex items-center gap-2 border-b border-fabis-sand pb-2">
+                            <i data-lucide="user" class="w-4 h-4 text-fabis-gold"></i> Dados Pessoais
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                            <div class="md:col-span-2">
+                                <input type="text" id="chk-nome" required placeholder="Nome Completo" class="input-premium">
+                            </div>
+                            <div>
+                                <input type="tel" id="chk-whatsapp" required placeholder="WhatsApp (com DDD)" class="input-premium">
+                            </div>
+                            <div>
+                                <input type="email" id="chk-email" required placeholder="E-mail" class="input-premium">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Secção: Endereço de Entrega -->
+                    <div>
+                        <h4 class="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.2em] text-fabis-dark mb-4 flex items-center gap-2 border-b border-fabis-sand pb-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-fabis-gold"></i> Endereço de Entrega
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                            <div class="relative">
+                                <input type="text" id="chk-cep" required placeholder="CEP (Apenas números)" maxlength="8" class="input-premium">
+                                <i id="cep-loader" data-lucide="loader" class="w-4 h-4 absolute right-2 top-4 animate-spin text-fabis-gold hidden"></i>
+                            </div>
+                            <div class="hidden md:block"></div>
+                            
+                            <div class="md:col-span-2">
+                                <input type="text" id="chk-endereco" required placeholder="Endereço (Rua, Avenida...)" class="input-premium">
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-4 md:gap-6 md:col-span-2">
+                                <div class="col-span-1">
+                                    <input type="text" id="chk-numero" required placeholder="Número" class="input-premium">
+                                </div>
+                                <div class="col-span-2">
+                                    <input type="text" id="chk-complemento" placeholder="Complemento (Apto, Bloco)" class="input-premium">
+                                </div>
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <input type="text" id="chk-bairro" required placeholder="Bairro" class="input-premium">
+                            </div>
+                            
+                            <div>
+                                <input type="text" id="chk-cidade" required placeholder="Cidade" class="input-premium">
+                            </div>
+                            <div>
+                                <input type="text" id="chk-estado" required placeholder="Estado (UF)" maxlength="2" class="input-premium uppercase">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Checkout -->
+        <div class="p-5 md:p-8 bg-fabis-light border-t border-fabis-sand shadow-[0_-15px_30px_rgba(0,0,0,0.05)] flex justify-center pb-8 sm:pb-8">
+            <div class="w-full max-w-4xl px-2">
+                <div class="flex justify-between items-end mb-5 text-fabis-dark">
+                    <div>
+                        <p class="uppercase text-[9px] tracking-widest text-fabis-muted mb-1">Total a Pagar</p>
+                        <p class="text-[10px] md:text-xs font-light">Frete calculado no próximo passo</p>
+                    </div>
+                    <span id="checkout-total-display" class="font-serif text-xl md:text-2xl font-medium">R$ 0,00</span>
+                </div>
+                
+                <button id="submit-checkout-btn" class="w-full bg-fabis-dark text-white uppercase tracking-[0.2em] text-[11px] py-4 hover:bg-fabis-gold transition-colors font-bold flex justify-center items-center gap-3 shadow-lg rounded-sm active:scale-[0.98]">
+                    <i data-lucide="lock" class="w-4 h-4"></i> Pagar com InfinitePay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SLIDER E-COMMERCE -->
+        <section class="relative w-full h-[90svh] md:h-[95svh] flex items-center justify-center overflow-hidden bg-fabis-dark" id="hero-section">
+            <div class="absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out" id="hero-bg">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.5)_100%)] z-10 pointer-events-none"></div>
+                <img id="hero-img" src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&q=80&w=2500&h=1500" alt="Campanha" class="w-full h-full object-cover object-top opacity-80 animate-scale-up"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-fabis-dark via-transparent to-black/40 z-0"></div>
+            </div>
+
+            <div class="relative z-20 text-center px-5 mt-16 md:mt-24 w-full">
+                <span class="inline-block border border-white/30 text-fabis-light text-[8px] md:text-[9px] uppercase tracking-[0.4em] font-medium mb-5 px-4 py-1.5 backdrop-blur-sm rounded-sm reveal active shadow-lg">
+                    Campanha Exclusiva
+                </span>
+                
+                <div class="min-h-[140px] md:min-h-[180px] flex flex-col justify-center transition-opacity duration-700 ease-in-out" id="hero-text-container">
+                    <h1 id="hero-title" class="text-6xl md:text-8xl lg:text-[110px] font-serif font-light text-fabis-light leading-[1.1] md:leading-[1] mb-4 drop-shadow-2xl">
+                        Inverno <br class="md:hidden"><span class="italic text-fabis-goldLight">Mágico</span>
+                    </h1>
+                    <p id="hero-subtitle" class="text-sm md:text-base text-fabis-light/90 max-w-md mx-auto font-light tracking-wide drop-shadow-md">
+                        A alta costura desenhada para os pequenos. Conheça a nova coleção de peças atemporais.
+                    </p>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6 reveal active reveal-delay-2">
+                    <button onclick="document.getElementById('shop-section').scrollIntoView({behavior: 'smooth'})" class="bg-fabis-light text-fabis-dark px-10 py-4 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-fabis-goldLight hover:text-white transition-all shadow-xl min-w-[200px] rounded-sm active:scale-95">
+                        Descobrir Coleção
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Dots Slider -->
+            <div class="absolute bottom-16 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+                <div class="w-2 h-2 rounded-full bg-white transition-opacity duration-300 opacity-100" id="dot-0"></div>
+                <div class="w-2 h-2 rounded-full bg-white transition-opacity duration-300 opacity-40" id="dot-1"></div>
+                <div class="w-2 h-2 rounded-full bg-white transition-opacity duration-300 opacity-40" id="dot-2"></div>
+            </div>
+        </section>
+
+        <!-- BARRA DE BENEFÍCIOS (Autoridade e Qualidade) -->
+        <section class="bg-fabis-sand/30 border-b border-fabis-sand py-8 md:py-10">
+            <div class="max-w-[95rem] mx-auto px-5 sm:px-6 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-fabis-sand text-center">
+                <div class="flex flex-col items-center justify-center pt-4 md:pt-0">
+                    <i data-lucide="scissors" class="w-6 h-6 text-fabis-gold mb-3"></i>
+                    <h4 class="font-serif text-sm md:text-base text-fabis-dark mb-1">Feito à Mão</h4>
+                    <p class="text-[10px] uppercase tracking-widest text-fabis-muted">Atenção em cada detalhe</p>
+                </div>
+                <div class="flex flex-col items-center justify-center pt-8 md:pt-0">
+                    <i data-lucide="gem" class="w-6 h-6 text-fabis-gold mb-3"></i>
+                    <h4 class="font-serif text-sm md:text-base text-fabis-dark mb-1">Algodão Premium</h4>
+                    <p class="text-[10px] uppercase tracking-widest text-fabis-muted">Conforto absoluto para a pele</p>
+                </div>
+                <div class="flex flex-col items-center justify-center pt-8 md:pt-0">
+                    <i data-lucide="gift" class="w-6 h-6 text-fabis-gold mb-3"></i>
+                    <h4 class="font-serif text-sm md:text-base text-fabis-dark mb-1">Embalagem de Luxo</h4>
+                    <p class="text-[10px] uppercase tracking-widest text-fabis-muted">Um presente inesquecível</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORY CIRCLES INTERATIVOS -->
+        <section class="py-12 md:py-20 bg-fabis-light border-b border-fabis-sand no-scrollbar overflow-x-auto relative z-10">
+            <div class="max-w-[95rem] mx-auto px-5 sm:px-6 lg:px-12 min-w-max">
+                <div class="flex justify-center gap-8 md:gap-16">
+                    <a href="javascript:void(0)" onclick="filtrarPelaCategoria('vestido')" class="group flex flex-col items-center gap-3 md:gap-4 w-20 md:w-28 reveal">
+                        <div class="w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden border border-fabis-sand group-hover:border-fabis-gold transition-all duration-300 p-1 bg-white shadow-sm">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-fabis-sand">
+                                <img src="https://tse1.mm.bing.net/th/id/OIP.P7lADkVypKHNgrrJAGTftwHaH8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Vestidos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                        </div>
+                        <span class="text-[10px] md:text-[11px] uppercase tracking-widest text-fabis-dark font-bold group-hover:text-fabis-gold transition-colors">Vestidos</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="filtrarPelaCategoria('conjunto')" class="group flex flex-col items-center gap-3 md:gap-4 w-20 md:w-28 reveal reveal-delay-1">
+                        <div class="w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden border border-fabis-sand group-hover:border-fabis-gold transition-all duration-300 p-1 bg-white shadow-sm">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-fabis-sand">
+                                <img src="https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&q=80&w=300&h=300" alt="Conjuntos" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                        </div>
+                        <span class="text-[10px] md:text-[11px] uppercase tracking-widest text-fabis-dark font-bold group-hover:text-fabis-gold transition-colors">Conjuntos</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="filtrarPelaCategoria('laço')" class="group flex flex-col items-center gap-3 md:gap-4 w-20 md:w-28 reveal reveal-delay-2">
+                        <div class="w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden border border-fabis-sand group-hover:border-fabis-gold transition-all duration-300 p-1 bg-white shadow-sm">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-fabis-sand">
+                                <img src="https://th.bing.com/th/id/R.c1369670e5d5d91aab7a29c7e5b4dce7?rik=bReEAHZ4SKmpgA&pid=ImgRaw&r=0" alt="Laços" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                        </div>
+                        <span class="text-[10px] md:text-[11px] uppercase tracking-widest text-fabis-dark font-bold group-hover:text-fabis-gold transition-colors">Laços</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="filtrarPelaCategoria('sapato')" class="group flex flex-col items-center gap-3 md:gap-4 w-20 md:w-28 reveal reveal-delay-3">
+                        <div class="w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden border border-fabis-sand group-hover:border-fabis-gold transition-all duration-300 p-1 bg-white shadow-sm">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-fabis-sand">
+                                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=300&h=300" alt="Sapatos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                        </div>
+                        <span class="text-[10px] md:text-[11px] uppercase tracking-widest text-fabis-dark font-bold group-hover:text-fabis-gold transition-colors">Sapatos</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDITORIAL PRODUCT GRID (Shopping Section) Centralizado -->
+        <section id="shop-section" class="py-20 md:py-32 bg-fabis-light">
+            <div class="max-w-[95rem] mx-auto px-5 sm:px-6 lg:px-12">
+                <div class="flex flex-col items-center text-center mb-12 md:mb-16 gap-6 reveal">
+                    <div>
+                        <span class="text-[9px] md:text-[10px] uppercase tracking-[0.4em] text-fabis-goldLight font-bold mb-3 block">Prêt-à-Porter</span>
+                        <h2 class="text-3xl md:text-5xl font-serif text-fabis-dark mb-3 md:mb-4">A Boutique</h2>
+                        <p class="text-fabis-muted font-light text-sm md:text-base max-w-lg mx-auto">As peças da Maison são limitadas e confecionadas em pequenos lotes. Garanta a sua favorita.</p>
+                    </div>
+                    
+                    <!-- Filtros Elegantes Centralizados -->
+                    <div class="flex justify-center gap-3 md:gap-6 border-b border-fabis-sand pb-3 w-full max-w-2xl overflow-x-auto no-scrollbar pt-2 mt-4">
+                        <div class="relative flex-shrink-0 bg-white/50 rounded-md px-2">
+                            <select id="filter-categoria" class="appearance-none bg-transparent text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-bold text-fabis-dark focus:outline-none cursor-pointer pr-6 py-2 border-b-2 border-transparent hover:border-fabis-gold transition-colors w-full">
+                                <option value="">Categorias</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-3 h-3 md:w-4 md:h-4 absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none text-fabis-gold"></i>
+                        </div>
+
+                        <div class="relative flex-shrink-0 bg-white/50 rounded-md px-2">
+                            <select id="filter-genero" class="appearance-none bg-transparent text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-bold text-fabis-dark focus:outline-none cursor-pointer pr-6 py-2 border-b-2 border-transparent hover:border-fabis-gold transition-colors w-full">
+                                <option value="">Gênero</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-3 h-3 md:w-4 md:h-4 absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none text-fabis-gold"></i>
+                        </div>
+
+                        <div class="relative flex-shrink-0 bg-white/50 rounded-md px-2">
+                            <select id="filter-tamanho" class="appearance-none bg-transparent text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-bold text-fabis-dark focus:outline-none cursor-pointer pr-6 py-2 border-b-2 border-transparent hover:border-fabis-gold transition-colors w-full">
+                                <option value="">Tamanho</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-3 h-3 md:w-4 md:h-4 absolute right-1 top-1/2 -translate-y-1/2 pointer-events-none text-fabis-gold"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de Produtos Premium (Cartões Compactos) -->
+                <div id="produtos-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 md:gap-5 gap-y-8 md:gap-y-12 justify-items-center transition-all duration-500">
+                    <!-- Javascript renderiza os produtos aqui -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PROVA SOCIAL / DEPOIMENTOS (Carrossel Infinito Elegante) -->
+        <section class="py-20 md:py-28 bg-white border-y border-fabis-sand overflow-hidden">
+            <div class="text-center reveal mb-16 px-4">
+                <span class="text-[9px] md:text-[10px] uppercase tracking-[0.4em] text-fabis-goldLight font-bold mb-3 block">A Experiência</span>
+                <h2 class="text-3xl md:text-4xl font-serif text-fabis-dark">Histórias de Amor</h2>
+            </div>
+            
+            <div class="relative w-full pb-10">
+                <div class="flex w-max animate-marquee hover:[animation-play-state:paused]">
+                    
+                    <!-- Primeiro Set de Depoimentos -->
+                    <div class="flex gap-6 md:gap-10 px-3 md:px-5">
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"Nunca vi tamanha perfeição. O vestido da minha filha parece ter saído de um conto de fadas. O toque do tecido é surreal."</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Mariana Costa</span>
+                        </div>
+                        
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"Os laços são verdadeiras jóias. Comprei para o batizado do meu bebê e todos elogiaram. O atendimento VIP faz toda a diferença!"</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Helena Silva</span>
+                        </div>
+
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"Quando recebi a caixa em casa, fiquei emocionada. A embalagem é de um luxo inexplicável, e a roupa é maravilhosa."</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Carolina Albuquerque</span>
+                        </div>
+
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"Acabamento impecável! O linho do conjunto do meu filho é incrivelmente macio. Já quero a coleção inteira."</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Beatriz Fonseca</span>
+                        </div>
+
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"O vestido de veludo é simplesmente a coisa mais linda. Superou todas as minhas expectativas. Recomendo de olhos fechados!"</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Amanda Reis</span>
+                        </div>
+
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"Comprei para presentear a minha afilhada e a embalagem já é um espetáculo à parte. O carinho é visível."</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Luiza Martins</span>
+                        </div>
+                    </div>
+
+                    <!-- Segundo Set de Depoimentos (Clone exato para criar o loop infinito) -->
+                    <div class="flex gap-6 md:gap-10 px-3 md:px-5" aria-hidden="true">
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"Nunca vi tamanha perfeição. O vestido da minha filha parece ter saído de um conto de fadas. O toque do tecido é surreal."</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Mariana Costa</span>
+                        </div>
+                        
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"Os laços são verdadeiras jóias. Comprei para o batizado do meu bebê e todos elogiaram. O atendimento VIP faz toda a diferença!"</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Helena Silva</span>
+                        </div>
+
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"Quando recebi a caixa em casa, fiquei emocionada. A embalagem é de um luxo inexplicável, e a roupa é maravilhosa."</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Carolina Albuquerque</span>
+                        </div>
+
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"Acabamento impecável! O linho do conjunto do meu filho é incrivelmente macio. Já quero a coleção inteira."</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Beatriz Fonseca</span>
+                        </div>
+
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"O vestido de veludo é simplesmente a coisa mais linda. Superou todas as minhas expectativas. Recomendo de olhos fechados!"</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Amanda Reis</span>
+                        </div>
+
+                        <div class="flex flex-col items-center bg-fabis-sand/20 p-8 rounded-xl shadow-sm border border-fabis-sand/50 w-[300px] md:w-[400px] flex-shrink-0">
+                            <div class="flex gap-1 text-fabis-gold mb-4">
+                                <i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i><i data-lucide="star" class="fill-fabis-gold w-4 h-4"></i>
+                            </div>
+                            <p class="font-serif text-fabis-dark italic text-lg leading-relaxed mb-6 text-center">"Comprei para presentear a minha afilhada e a embalagem já é um espetáculo à parte. O carinho é visível."</p>
+                            <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-fabis-muted">— Luiza Martins</span>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- ATELIÊ / DESIGNER SECTION -->
+        <section class="w-full flex flex-col lg:flex-row bg-[#1A1513] text-fabis-light">
+            <div class="w-full lg:w-1/2 relative h-[40vh] md:h-[50vh] lg:h-auto overflow-hidden reveal">
+                <img src="https://hospitalsantamonica.com.br/wp-content/uploads/2023/04/brincadeira-de-crianca.jpg" alt="Craftsmanship" class="w-full h-full object-cover object-center opacity-70" />
+            </div>
+            <div class="w-full lg:w-1/2 flex items-center p-8 md:p-16 lg:p-32 reveal">
+                <div class="max-w-xl">
+                    <span class="text-fabis-goldLight text-[9px] md:text-[10px] uppercase tracking-[0.4em] font-medium block mb-6">O Ateliê</span>
+                    <h2 class="text-3xl md:text-5xl lg:text-6xl font-serif mb-6 md:mb-8 leading-tight">Tradição <br><span class="italic text-fabis-goldLight">& Amor</span></h2>
+                    <p class="text-fabis-light/80 font-light leading-relaxed mb-10 text-sm md:text-base">
+                        "A Fabis Laços nasceu do desejo de eternizar a infância através de peças que contam histórias. Acreditamos que a verdadeira elegância reside nos detalhes feitos à mão, no toque suave do algodão puro e no cuidado de cada costura."
+                    </p>
+                    <div class="flex items-center gap-5">
+                        <div class="w-10 md:w-12 h-[1px] bg-fabis-goldLight"></div>
+                        <span class="font-serif text-xl md:text-2xl italic tracking-wider text-fabis-goldLight">Fabiana</span>
+                        <span class="text-[8px] md:text-[9px] uppercase tracking-widest text-fabis-muted mt-2">Diretora Criativa</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INSTAGRAM FEED / MUNDO FABIS (Iframes Oficiais Corrigidos) -->
+        <section class="py-16 md:py-24 bg-fabis-light overflow-hidden">
+            <div class="max-w-[95rem] mx-auto px-5 sm:px-6 lg:px-12 mb-10 md:mb-12 text-center reveal">
+                <span class="text-[9px] md:text-[10px] uppercase tracking-[0.4em] text-fabis-goldLight font-bold mb-3 block">Siga-nos</span>
+                <h2 class="text-3xl md:text-4xl font-serif text-fabis-dark mb-3 md:mb-4">#MundoFabis</h2>
+                <p class="text-[9px] md:text-[10px] uppercase tracking-[0.3em] text-fabis-muted">Acompanhe nossa essência no <a href="https://www.instagram.com/fabislacos" target="_blank" class="text-fabis-gold font-bold hover:underline">Instagram (@fabislacos)</a></p>
+            </div>
+            
+            <div class="flex flex-nowrap md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 overflow-x-auto no-scrollbar reveal px-5 sm:px-6 lg:px-12 pb-8 instagram-embed-wrapper">
+                
+                <!-- Post 01 -->
+                <div class="w-[85vw] sm:w-[320px] md:w-full flex-shrink-0 mx-auto h-[600px] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-fabis-sand overflow-hidden">
+                    <iframe src="https://www.instagram.com/p/C7mDJhlxTo0/embed/captioned" width="100%" height="100%" frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+
+                <!-- Post 02 -->
+                <div class="w-[85vw] sm:w-[320px] md:w-full flex-shrink-0 mx-auto h-[600px] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-fabis-sand overflow-hidden">
+                    <iframe src="https://www.instagram.com/p/DRFNQnLiWOu/embed/captioned" width="100%" height="100%" frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+
+                <!-- Post 03 -->
+                <div class="w-[85vw] sm:w-[320px] md:w-full flex-shrink-0 mx-auto h-[600px] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-fabis-sand overflow-hidden">
+                    <iframe src="https://www.instagram.com/p/DRCGHzijovd/embed/captioned" width="100%" height="100%" frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+
+                <!-- Post 04 -->
+                <div class="w-[85vw] sm:w-[320px] md:w-full flex-shrink-0 mx-auto h-[600px] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-fabis-sand overflow-hidden">
+                    <iframe src="https://www.instagram.com/p/DP7aGynAYYf/embed/captioned" width="100%" height="100%" frameborder="0" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+            </div>
+            
+            <!-- Aviso sobre pré-visualização de Iframe -->
+            <p class="text-center text-[10px] text-fabis-muted/50 max-w-sm mx-auto mt-2 italic px-4">Se os vídeos não carregarem, clique no link acima. (Restrição temporária do navegador).</p>
+        </section>
+
+        <!-- NOSSA LOCALIZAÇÃO / MAPA (ATUALIZADO) -->
+        <section id="localizacao" class="py-16 md:py-24 bg-white border-t border-fabis-sand">
+            <div class="max-w-[95rem] mx-auto px-5 sm:px-6 lg:px-12 flex flex-col lg:flex-row gap-10 items-center reveal">
+                <div class="w-full lg:w-1/3 text-center lg:text-left">
+                    <span class="text-[9px] md:text-[10px] uppercase tracking-[0.4em] text-fabis-goldLight font-bold mb-3 block">Venha nos Visitar</span>
+                    <h2 class="text-3xl md:text-4xl font-serif text-fabis-dark mb-4">Nossa Boutique</h2>
+                    <p class="text-sm text-fabis-muted font-light leading-relaxed mb-6">
+                        Viva a experiência Fabis Laços pessoalmente. Será um prazer receber você e sua família em nosso espaço preparado com muito carinho.
+                    </p>
+                    <div class="flex flex-col items-center justify-center lg:items-start lg:justify-start gap-4 text-fabis-dark">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-fabis-gold"></i>
+                            <div class="flex flex-col text-left">
+                                <span class="text-sm font-medium">R. Carlos Herculano Couto, 109</span>
+                                <span class="text-xs text-fabis-muted font-light mt-0.5">Francisco Bernardino, Juiz de Fora - MG</span>
+                            </div>
+                        </div>
+                        <a href="https://maps.app.goo.gl/DP9NWZNoCTphxiMj7" target="_blank" class="text-[10px] uppercase tracking-widest text-fabis-gold hover:text-fabis-dark transition-colors font-bold mt-2 underline flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i> Ver no Google Maps</a>
+                    </div>
+                </div>
+                <div class="w-full lg:w-2/3 h-[300px] md:h-[400px] rounded-xl overflow-hidden shadow-lg border border-fabis-sand relative group">
+                    <iframe src="https://maps.google.com/maps?q=R.%20Carlos%20Herculano%20Couto,%20109%20-%20Francisco%20Bernardino,%20Juiz%20de%20Fora%20-%20MG&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" frameborder="0" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="absolute inset-0 w-full h-full"></iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER E-COMMERCE PREMIUM -->
+    <footer class="bg-fabis-dark text-fabis-light pt-16 md:pt-20 pb-8 md:pb-10">
+        <div class="max-w-[95rem] mx-auto px-5 sm:px-6 lg:px-12">
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-16 mb-12 md:mb-16">
+                
+                <!-- Coluna 1: Brand & Atendimento -->
+                <div class="flex flex-col text-center md:text-left">
+                    <div class="mb-5 md:mb-8 flex flex-col items-center md:items-start">
+                        <img src="logo.png" alt="Logo Fabis Laços" class="h-10 md:h-12 w-auto object-contain mb-3 brightness-0 invert opacity-90" onerror="this.style.display='none'">
+                        <span class="font-serif text-3xl md:text-4xl text-white tracking-[0.15em] uppercase block mb-1 drop-shadow-md">Fabis</span>
+                        <span class="text-fabis-goldLight text-[8px] md:text-[9px] uppercase tracking-[0.3em] font-medium">Boutique Online</span>
+                    </div>
+                    <div class="space-y-3 md:space-y-4 mb-6 md:mb-8 flex flex-col items-center md:items-start max-w-sm mx-auto md:mx-0">
+                        <p class="text-sm font-light text-fabis-muted flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-fabis-goldLight"></i> +55 32 98813-8045</p>
+                        <p class="text-[9px] md:text-[10px] uppercase tracking-widest font-light text-fabis-muted/70 mt-2 md:mt-4">Atendimento Seg a Sex, 09h às 18h</p>
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Ajuda e Suporte -->
+                <div class="text-center md:text-left hidden md:flex flex-col items-center md:items-start">
+                    <h4 class="text-white text-[10px] tracking-[0.3em] uppercase mb-6 md:mb-8 font-medium">Links Rápidos</h4>
+                    <div class="flex gap-12 text-left">
+                        <ul class="space-y-4 text-sm font-light text-fabis-muted">
+                            <li><a href="#" class="hover:text-white transition-colors">A Maison</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Coleções</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Sustentabilidade</a></li>
+                        </ul>
+                        <ul class="space-y-4 text-sm font-light text-fabis-muted">
+                            <li><a href="#" class="hover:text-white transition-colors">Entregas</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Devoluções</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Coluna 3: Pagamento e Redes Sociais -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="text-white text-[10px] tracking-[0.3em] uppercase mb-5 font-medium text-center md:text-left w-full">Transação Segura</h4>
+                    <div class="flex gap-2 flex-wrap justify-center md:justify-start items-center mb-8 w-full max-w-[280px] md:max-w-none">
+                        <div class="bg-white/5 border border-white/10 px-2.5 md:px-3 py-1.5 rounded-sm"><i data-lucide="credit-card" class="w-4 h-4 text-white"></i></div>
+                        <div class="bg-white/5 border border-white/10 px-2.5 md:px-3 py-1.5 rounded-sm text-[8px] md:text-[9px] font-bold text-white tracking-widest">VISA</div>
+                        <div class="bg-white/5 border border-white/10 px-2.5 md:px-3 py-1.5 rounded-sm text-[8px] md:text-[9px] font-bold text-white tracking-widest">MASTER</div>
+                        <div class="bg-white/5 border border-white/10 px-2.5 md:px-3 py-1.5 rounded-sm text-[8px] md:text-[9px] font-bold text-white tracking-widest">PIX</div>
+                        <div class="bg-white/5 border border-white/10 px-2 py-1.5 rounded-sm"><i data-lucide="shield-check" class="w-4 h-4 text-[#4CAF50]"></i></div>
+                    </div>
+                    
+                    <h4 class="text-white text-[10px] tracking-[0.3em] uppercase mb-4 font-medium text-center md:text-left w-full">Comunidade & Inspiração</h4>
+                    <div class="flex space-x-4 mb-4 justify-center md:justify-start w-full">
+                        <!-- Instagram Seguro via SVG puro (Solução definitiva do ícone) -->
+                        <a href="https://www.instagram.com/fabislacos/" target="_blank" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-fabis-dark transition-colors" title="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://www.threads.net/@fabislacos" target="_blank" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-fabis-dark transition-colors" title="Threads">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 192 192"><path d="M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.745C97.4484 44.7443 97.3355 44.7443 97.222 44.7443C82.2364 44.7443 69.7731 51.1409 62.102 62.7807L75.881 72.2328C81.6116 63.5383 90.6052 61.6848 97.2286 61.6848C97.3051 61.6848 97.3819 61.6848 97.4576 61.6855C105.707 61.7381 111.932 64.1366 115.961 68.814C118.893 72.2193 120.854 76.925 121.825 82.8638C114.511 81.6207 106.601 81.2385 98.145 81.7233C74.3247 83.0954 59.0111 96.9879 60.0396 116.292C60.5615 126.084 65.4397 134.508 73.775 140.011C80.8224 144.663 89.899 146.938 99.3323 146.423C111.79 145.74 121.563 140.987 128.381 132.296C133.559 125.696 136.834 117.143 138.28 106.366C144.217 109.949 148.617 114.664 151.047 120.332C155.179 129.967 155.42 145.8 142.501 158.708C131.182 170.016 117.576 174.908 97.0135 175.059C74.2042 174.89 56.9538 167.575 45.7381 153.317C35.2355 139.966 29.8077 120.682 29.6052 96C29.8077 71.3178 35.2355 52.0336 45.7381 38.6827C56.9538 24.4249 74.2039 17.11 97.0132 16.9405C119.988 17.1113 137.539 24.4614 149.184 38.788C154.894 45.8136 159.199 54.6488 162.037 64.9503L178.184 60.6422C174.744 47.9622 169.331 37.0357 161.965 27.974C147.036 9.60668 125.202 0.195148 97.0695 0H96.9569C68.8816 0.194473 47.2921 9.6418 32.7883 28.0793C19.8819 44.4864 13.2244 67.3157 13.0007 95.9325L13 96L13.0007 96.0675C13.2244 124.684 19.8819 147.514 32.7883 163.921C47.2921 182.358 68.8816 191.806 96.9569 192H97.0695C122.03 191.827 139.624 185.292 154.118 170.811C173.081 151.866 172.51 128.119 166.26 113.541C161.776 103.087 153.227 94.5962 141.537 88.9883ZM98.4405 129.507C88.0005 130.095 77.1544 125.409 76.6196 115.372C76.2232 107.93 81.9158 99.626 99.0812 98.6368C101.047 98.5234 102.976 98.468 104.871 98.468C111.106 98.468 116.939 99.0737 122.242 100.233C120.264 124.935 108.662 128.946 98.4405 129.507Z"></path></svg>
+                        </a>
+                    </div>
+                    <p class="text-[9px] md:text-[10px] leading-relaxed text-fabis-muted/90 font-light text-center md:text-left w-full max-w-[280px] md:max-w-xs">
+                        Faça parte da nossa comunidade exclusiva! Acompanhe os nossos bastidores, participe nas conversas diárias, e seja a primeira a receber as novidades da alta costura infantil. Siga a nossa página no <a href="https://www.threads.net/@fabislacos" target="_blank" class="text-white hover:text-fabis-gold transition-colors underline font-medium">Threads (@fabislacos)</a>.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-[8px] md:text-[9px] uppercase font-light tracking-[0.1em] text-fabis-muted gap-4 text-center">
+                <p>&copy; 2026 FABIS LAÇOS MAISON DE COUTURE. TODOS OS DIREITOS RESERVADOS.</p>
+                <div class="flex flex-wrap justify-center gap-4 md:gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacidade</a>
+                    <a href="#" class="hover:text-white transition-colors">Termos</a>
+                    <a href="#" class="hover:text-white transition-colors">Cookies</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/5532988138045" target="_blank" class="fixed bottom-6 right-5 md:right-6 w-12 h-12 md:w-14 md:h-14 bg-[#25D366] text-white rounded-full shadow-[0_10px_20px_rgba(37,211,102,0.3)] flex items-center justify-center z-40 hover:scale-110 transition-transform duration-300 group">
+        <i data-lucide="message-circle" class="w-6 h-6 md:w-7 md:h-7"></i>
+        <span class="absolute right-full mr-4 bg-white text-fabis-dark text-[9px] md:text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-sm shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap font-medium hidden sm:block">Fale com um Especialista</span>
+    </a>
+
+    <!-- Integração Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getFirestore, addDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAnTDLOTgFm7a39r9WSfB-O1NxbQGdWG0c",
+            authDomain: "fabis-lacos.firebaseapp.com",
+            projectId: "fabis-lacos",
+            storageBucket: "fabis-lacos.firebasestorage.app",
+            messagingSenderId: "935934361516",
+            appId: "1:935934361516:web:ca8f05c493ad3cb82f8409"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.todosProdutos = [];
+
+        window.salvarPedido = async function(carrinho, dadosCliente = null) {
+            await addDoc(collection(db, "pedidos"), {
+                produtos: carrinho,
+                cliente: dadosCliente,
+                status: 'pendente_pagamento',
+                data: new Date()
+            });
+        };
+        
+        // Função para salvar o Lead no Firebase
+        window.salvarLead = async function(dadosLead) {
+            await addDoc(collection(db, "leads"), {
+                ...dadosLead,
+                data: new Date()
+            });
+        };
+
+        window.filtrarProdutos = function() {
+            const filtroCategoria = document.getElementById('filter-categoria').value.toLowerCase();
+            const filtroGenero = document.getElementById('filter-genero').value.toLowerCase();
+            const filtroTamanho = document.getElementById('filter-tamanho').value.toLowerCase();
+
+            const produtosFiltrados = window.todosProdutos.filter(p => {
+                let show = true;
+                if (filtroCategoria && (!p.categoria || !p.categoria.toLowerCase().includes(filtroCategoria))) show = false;
+                if (filtroGenero && (!p.genero || !p.genero.toLowerCase().includes(filtroGenero))) show = false;
+                if (filtroTamanho && (!p.tamanho || !p.tamanho.toLowerCase().includes(filtroTamanho))) show = false;
+                return show;
+            });
+
+            window.renderizarProdutos(produtosFiltrados);
+        };
+
+        window.renderizarProdutos = function(lista) {
+            const container = document.getElementById("produtos-container");
+            if (!container) return;
+
+            container.style.opacity = '0';
+
+            setTimeout(() => {
+                container.innerHTML = "";
+
+                if (lista.length === 0) {
+                    container.innerHTML = '<div class="col-span-full text-center text-fabis-muted py-16 text-sm font-light">Nenhuma peça encontrada com estes filtros.</div>';
+                } else {
+                    lista.forEach((p) => {
+                        const precoNum = parseFloat(p.preco || 0);
+                        const precoFormatado = precoNum.toFixed(2).replace('.', ',');
+                        
+                        let metaExibicao = [];
+                        if (p.categoria) metaExibicao.push(p.categoria);
+                        if (p.genero) metaExibicao.push(p.genero);
+                        if (p.tamanho) metaExibicao.push(`Tam: ${p.tamanho}`);
+                        const textoMeta = metaExibicao.length > 0 ? metaExibicao.join(' | ') : 'Boutique';
+
+                        const isInWishlist = window.wishlist ? window.wishlist.some(item => item.id === p.id) : false;
+                        const heartClass = isInWishlist ? "fill-fabis-sale text-fabis-sale" : "";
+                        
+                        // Gatilho Mental Aleatório (Escassez)
+                        const showBadge = Math.random() > 0.75;
+                        const badgeText = Math.random() > 0.5 ? "Poucas Unidades" : "Mais Vendido";
+                        const badgeHTML = showBadge ? `<span class="absolute top-2 left-2 z-20 bg-fabis-dark text-white text-[7px] md:text-[8px] uppercase tracking-widest px-2 py-1 rounded shadow-md">${badgeText}</span>` : '';
+
+                        const card = `
+                            <div class="group flex flex-col product-card max-w-[220px] w-full bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.02)] hover:shadow-[0_15px_40px_-10px_rgba(0,0,0,0.08)] border border-fabis-sand/40 transition-all duration-500 overflow-hidden" data-id="${p.id}" data-name="${p.nome}" data-price="${precoNum}" data-img="${p.imagem}" data-link="${p.linkPagamento || ''}">
+                                
+                                <div class="relative overflow-hidden bg-fabis-sand aspect-[3/4]">
+                                    ${badgeHTML}
+                                    <img src="${p.imagem}" class="w-full h-full object-cover absolute inset-0 z-0 transition-transform duration-[2s] group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&q=80&w=800&h=1200'" />
+                                    
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
+                                    
+                                    <button class="absolute top-2 right-2 z-20 p-2 text-fabis-dark bg-white/90 backdrop-blur-sm rounded-full transition-all duration-300 hover:bg-fabis-sale hover:text-white wishlist-btn shadow-sm active:scale-90">
+                                        <i data-lucide="heart" class="w-3.5 h-3.5 heart-icon ${heartClass}" stroke-width="1.5"></i>
+                                    </button>
+
+                                    <div class="hidden lg:flex absolute bottom-3 left-3 right-3 translate-y-[150%] group-hover:translate-y-0 transition-transform duration-500 ease-out z-20 gap-2">
+                                        <button onclick="window.comprarWhatsApp('${p.nome}', '${precoFormatado}')" class="flex-1 bg-white/95 backdrop-blur-md text-fabis-dark text-[8px] uppercase tracking-widest py-2.5 rounded shadow-lg hover:bg-fabis-dark hover:text-white transition-colors font-bold flex justify-center items-center gap-1.5" title="Comprar via WhatsApp">
+                                            <i data-lucide="message-circle" class="w-3 h-3 text-[#25D366] group-hover:text-white"></i> Chat
+                                        </button>
+                                        <button class="add-to-cart-btn flex-1 bg-fabis-dark/95 backdrop-blur-md text-white text-[8px] uppercase tracking-widest py-2.5 rounded shadow-lg hover:bg-fabis-gold transition-colors font-bold flex justify-center items-center gap-1.5" title="Adicionar à Sacola">
+                                            <i data-lucide="shopping-bag" class="w-3 h-3"></i> Sacola
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex flex-col flex-1 p-3 text-center">
+                                    <span class="text-[7px] text-fabis-muted uppercase tracking-[0.2em] mb-1.5 truncate">${textoMeta}</span>
+                                    <h3 class="text-xs md:text-[13px] font-serif text-fabis-dark mb-1 leading-snug line-clamp-2 min-h-[2rem] flex items-center justify-center">${p.nome}</h3>
+                                    <span class="text-xs text-fabis-dark tracking-widest font-bold mt-auto pt-1.5 pb-1">R$ ${precoFormatado}</span>
+                                    
+                                    <div class="mt-3 lg:hidden w-full">
+                                        <button class="add-to-cart-btn w-full bg-transparent border border-fabis-sand text-fabis-dark hover:bg-fabis-sand text-[8px] uppercase tracking-[0.2em] py-2 rounded active:scale-95 transition-all font-bold flex justify-center items-center gap-1.5">
+                                            <i data-lucide="shopping-bag" class="w-3 h-3"></i> Adicionar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        container.innerHTML += card;
+                    });
+                }
+
+                if(window.lucide) window.lucide.createIcons();
+                if(typeof window.bindDynamicEvents === 'function') window.bindDynamicEvents();
+                
+                container.style.opacity = '1';
+            }, 300);
+        };
+
+        window.carregarProdutos = async function() {
+            const container = document.getElementById("produtos-container");
+            if (!container) return;
+
+            container.innerHTML = '<div class="col-span-full flex justify-center py-16"><div class="animate-pulse-slow text-fabis-gold tracking-[0.3em] uppercase text-[9px] md:text-[10px]">Carregando Coleção...</div></div>';
+
+            try {
+                const querySnapshot = await getDocs(collection(db, "produtos"));
+                window.todosProdutos = []; 
+
+                if (querySnapshot.empty) {
+                    container.innerHTML = '<div class="col-span-full text-center text-fabis-muted py-12 text-sm font-light">Nenhuma peça exclusiva no momento. Volte em breve.</div>';
+                    return;
+                }
+
+                const categorias = new Set();
+                const generos = new Set();
+                const tamanhos = new Set();
+
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    window.todosProdutos.push({
+                        id: doc.id,
+                        ...data
+                    });
+
+                    if (data.categoria) categorias.add(data.categoria);
+                    if (data.genero) generos.add(data.genero);
+                    if (data.tamanho) tamanhos.add(data.tamanho);
+                });
+
+                const preencherSelect = (id, valores, placeholder) => {
+                    const select = document.getElementById(id);
+                    if (!select) return;
+                    select.innerHTML = `<option value="">${placeholder}</option>`;
+                    Array.from(valores).sort().forEach(val => {
+                        select.innerHTML += `<option value="${val}">${val}</option>`;
+                    });
+                };
+
+                preencherSelect('filter-categoria', categorias, 'Categorias');
+                preencherSelect('filter-genero', generos, 'Gênero');
+                preencherSelect('filter-tamanho', tamanhos, 'Tamanho');
+
+                window.filtrarProdutos();
+
+            } catch (error) {
+                console.error("Erro ao carregar produtos:", error);
+                container.innerHTML = '<div class="col-span-full text-center text-fabis-sale py-12 text-sm">Erro ao carregar a coleção.</div>';
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const catFiltro = document.getElementById('filter-categoria');
+            const genFiltro = document.getElementById('filter-genero');
+            const tamFiltro = document.getElementById('filter-tamanho');
+
+            if (catFiltro) catFiltro.addEventListener('change', window.filtrarProdutos);
+            if (genFiltro) genFiltro.addEventListener('change', window.filtrarProdutos);
+            if (tamFiltro) tamFiltro.addEventListener('change', window.filtrarProdutos);
+        });
+
+        window.carregarProdutos();
+    </script>
+
+    <!-- LÓGICA GERAL VANILLA JS -->
+    <script>
+        // Removendo Preloader após carregar
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            if(preloader) {
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => preloader.style.display = 'none', 1000);
+                }, 1800);
+            }
+        });
+
+        lucide.createIcons();
+
+        /* --- HERO SLIDER LÓGICA --- */
+        const slides = [
+            {
+                title: "Inverno <br class='md:hidden'><span class='italic text-fabis-goldLight'>Mágico</span>",
+                sub: "A alta costura desenhada para os pequenos. Conheça a nova coleção de peças atemporais.",
+                img: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&q=80&w=2500&h=1500"
+            },
+            {
+                title: "Essência & <br class='md:hidden'><span class='italic text-fabis-goldLight'>Delicadeza</span>",
+                sub: "Cada detalhe pensado à mão para eternizar momentos inesquecíveis.",
+                img: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&q=80&w=2500&h=1500"
+            },
+            {
+                title: "Alta <br class='md:hidden'><span class='italic text-fabis-goldLight'>Costura</span>",
+                sub: "O encontro perfeito entre o conforto absoluto e o design europeu.",
+                img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&q=80&w=2500&h=1500"
+            }
+        ];
+
+        let currentSlide = 0;
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            
+            const titleEl = document.getElementById('hero-title');
+            const subEl = document.getElementById('hero-subtitle');
+            const imgEl = document.getElementById('hero-img');
+            const bgContainer = document.getElementById('hero-bg');
+            const textContainer = document.getElementById('hero-text-container');
+
+            if(textContainer && bgContainer && imgEl) {
+                textContainer.style.opacity = 0;
+                bgContainer.style.opacity = 0;
+
+                setTimeout(() => {
+                    titleEl.innerHTML = slides[currentSlide].title;
+                    subEl.innerText = slides[currentSlide].sub;
+                    imgEl.src = slides[currentSlide].img;
+                    
+                    for(let i=0; i<3; i++) {
+                        document.getElementById('dot-'+i).style.opacity = i === currentSlide ? '1' : '0.4';
+                    }
+
+                    textContainer.style.opacity = 1;
+                    bgContainer.style.opacity = 1;
+                }, 700);
+            }
+        }, 6000);
+
+        /* --- FILTRAR POR CLIQUE NAS CATEGORIAS (Círculos) --- */
+        window.filtrarPelaCategoria = function(categoria) {
+            const selectCat = document.getElementById('filter-categoria');
+            if(selectCat) {
+                Array.from(selectCat.options).forEach(opt => {
+                    if(opt.value.toLowerCase() === categoria.toLowerCase()) {
+                        selectCat.value = opt.value;
+                    }
+                });
+                window.filtrarProdutos();
+            }
+            document.getElementById('shop-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+
+        /* --- ESTADOS GERAIS E MENUS --- */
+        const header = document.getElementById('main-header');
+        const headerLogo = document.getElementById('header-logo');
+        const headerSubtitle = document.getElementById('header-subtitle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const checkoutDrawer = document.getElementById('checkout-drawer');
+        const wishlistDrawer = document.getElementById('wishlist-drawer');
+        const leadModal = document.getElementById('lead-modal');
+        const leadModalContent = document.getElementById('lead-modal-content');
+        const pageOverlay = document.getElementById('page-overlay');
+        const body = document.body;
+        
+        let isMenuOpen = false;
+        let isCartOpen = false;
+        let isCheckoutOpen = false;
+        let isWishlistOpen = false;
+
+        const LINK_GENERICO_INFINITEPAY = "https://infinitepay.io/l/seu_link_generico_aqui";
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-fabis-light/95', 'backdrop-blur-md', 'shadow-sm', 'py-3', 'md:py-3');
+                header.classList.remove('bg-transparent', 'py-4', 'md:py-6');
+                headerLogo.classList.remove('mix-blend-difference', 'text-white');
+                if(headerSubtitle) {
+                    headerSubtitle.classList.add('text-fabis-muted');
+                    headerSubtitle.classList.remove('text-fabis-dark');
+                }
+            } else {
+                header.classList.remove('bg-fabis-light/95', 'backdrop-blur-md', 'shadow-sm', 'py-3', 'md:py-3');
+                header.classList.add('bg-transparent', 'py-4', 'md:py-6');
+                if (!isMenuOpen) {
+                    headerLogo.classList.add('mix-blend-difference', 'text-white');
+                    if(headerSubtitle) {
+                        headerSubtitle.classList.remove('text-fabis-muted');
+                        headerSubtitle.classList.add('text-fabis-dark');
+                    }
+                }
+            }
+        });
+
+        function toggleOverlay(show) {
+            if (show) {
+                pageOverlay.classList.remove('hidden');
+                setTimeout(() => pageOverlay.classList.remove('opacity-0'), 10);
+                body.style.overflow = 'hidden';
+            } else {
+                pageOverlay.classList.add('opacity-0');
+                setTimeout(() => pageOverlay.classList.add('hidden'), 500);
+                body.style.overflow = '';
+            }
+        }
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            const menuBtn = document.getElementById('menu-btn');
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('-translate-y-full', 'opacity-0', 'invisible');
+                mobileMenu.classList.add('translate-y-0', 'opacity-100', 'visible');
+                toggleOverlay(true);
+                if(menuBtn) menuBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6 md:w-7 md:h-7" stroke-width="1.2"></i>';
+                lucide.createIcons();
+                headerLogo.classList.remove('mix-blend-difference', 'text-white');
+            } else {
+                mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'visible');
+                mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'invisible');
+                if(!isCartOpen && !isCheckoutOpen && !isWishlistOpen && leadModal.classList.contains('hidden')) toggleOverlay(false);
+                if(menuBtn) menuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6 md:w-7 md:h-7" stroke-width="1.2"></i>';
+                lucide.createIcons();
+                if (window.scrollY <= 50) headerLogo.classList.add('mix-blend-difference', 'text-white');
+            }
+        }
+
+        function toggleCart() {
+            isCartOpen = !isCartOpen;
+            if (isCartOpen) {
+                if(isMenuOpen) toggleMenu();
+                if(isCheckoutOpen) toggleCheckout(); 
+                if(isWishlistOpen) toggleWishlist(); 
+                cartDrawer.classList.remove('translate-x-full', 'opacity-0', 'invisible');
+                cartDrawer.classList.add('translate-x-0', 'opacity-100', 'visible');
+                toggleOverlay(true);
+                renderCart();
+            } else {
+                cartDrawer.classList.remove('translate-x-0', 'opacity-100', 'visible');
+                cartDrawer.classList.add('translate-x-full', 'opacity-0', 'invisible');
+                if(!isCheckoutOpen && !isWishlistOpen && leadModal.classList.contains('hidden')) toggleOverlay(false);
+            }
+        }
+
+        function toggleWishlist() {
+            isWishlistOpen = !isWishlistOpen;
+            if (isWishlistOpen) {
+                if(isMenuOpen) toggleMenu();
+                if(isCheckoutOpen) toggleCheckout(); 
+                if(isCartOpen) toggleCart(); 
+                wishlistDrawer.classList.remove('translate-x-full', 'opacity-0', 'invisible');
+                wishlistDrawer.classList.add('translate-x-0', 'opacity-100', 'visible');
+                toggleOverlay(true);
+                renderWishlist();
+            } else {
+                wishlistDrawer.classList.remove('translate-x-0', 'opacity-100', 'visible');
+                wishlistDrawer.classList.add('translate-x-full', 'opacity-0', 'invisible');
+                if(!isCheckoutOpen && !isCartOpen && leadModal.classList.contains('hidden')) toggleOverlay(false);
+            }
+        }
+
+        function toggleCheckout() {
+            isCheckoutOpen = !isCheckoutOpen;
+            if (isCheckoutOpen) {
+                if(isCartOpen) {
+                    cartDrawer.classList.remove('translate-x-0', 'opacity-100', 'visible');
+                    cartDrawer.classList.add('translate-x-full', 'opacity-0', 'invisible');
+                    isCartOpen = false;
+                }
+                checkoutDrawer.classList.remove('translate-x-full', 'opacity-0', 'invisible');
+                checkoutDrawer.classList.add('translate-x-0', 'opacity-100', 'visible');
+                toggleOverlay(true);
+                
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                document.getElementById('checkout-total-display').textContent = subtotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            } else {
+                checkoutDrawer.classList.remove('translate-x-0', 'opacity-100', 'visible');
+                checkoutDrawer.classList.add('translate-x-full', 'opacity-0', 'invisible');
+                if(leadModal.classList.contains('hidden')) toggleOverlay(false);
+            }
+        }
+
+        // Função global para o Modal do Lead
+        window.toggleLeadModal = function() {
+            if(leadModal.classList.contains('hidden')) {
+                if(isMenuOpen) toggleMenu();
+                leadModal.classList.remove('hidden');
+                leadModal.classList.add('flex');
+                setTimeout(() => {
+                    leadModalContent.classList.remove('scale-95', 'opacity-0');
+                    leadModalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                leadModalContent.classList.remove('scale-100', 'opacity-100');
+                leadModalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    leadModal.classList.add('hidden');
+                    leadModal.classList.remove('flex');
+                }, 300);
+            }
+        }
+        
+        const bindEvent = (id, eventType, callback) => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener(eventType, callback);
+        };
+
+        bindEvent('menu-btn', 'click', toggleMenu);
+        bindEvent('cart-btn', 'click', toggleCart);
+        bindEvent('close-cart-btn', 'click', toggleCart);
+        bindEvent('checkout-online-btn', 'click', toggleCheckout);
+        bindEvent('close-checkout-btn', 'click', toggleCheckout);
+        bindEvent('wishlist-btn', 'click', toggleWishlist);
+        bindEvent('close-wishlist-btn', 'click', toggleWishlist);
+        
+        if(pageOverlay) {
+            pageOverlay.addEventListener('click', () => {
+                if (isMenuOpen) toggleMenu();
+                if (isCartOpen) toggleCart();
+                if (isCheckoutOpen) toggleCheckout();
+                if (isWishlistOpen) toggleWishlist();
+            });
+        }
+
+        /* --- Busca Automática de CEP (ViaCEP) --- */
+        const chkCep = document.getElementById('chk-cep');
+        if(chkCep) {
+            chkCep.addEventListener('blur', async (e) => {
+                const cep = e.target.value.replace(/\D/g, '');
+                if (cep.length === 8) {
+                    const loader = document.getElementById('cep-loader');
+                    loader.classList.remove('hidden');
+                    
+                    try {
+                        const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                        const data = await res.json();
+                        
+                        if (!data.erro) {
+                            document.getElementById('chk-endereco').value = data.logradouro || '';
+                            document.getElementById('chk-bairro').value = data.bairro || '';
+                            document.getElementById('chk-cidade').value = data.localidade || '';
+                            document.getElementById('chk-estado').value = data.uf || '';
+                            
+                            document.getElementById('chk-numero').focus();
+                        } else {
+                            showToast("CEP não encontrado.");
+                        }
+                    } catch(err) {
+                        console.error("Erro ao buscar CEP", err);
+                    } finally {
+                        loader.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        /* --- LÓGICA DO LEAD (CADASTRO) --- */
+        const leadForm = document.getElementById('lead-form');
+        if(leadForm) {
+            leadForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('submit-lead-btn');
+                const btnOriginalText = btn.innerHTML;
+                
+                try {
+                    btn.innerHTML = '<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Cadastrando...';
+                    lucide.createIcons();
+                    btn.disabled = true;
+
+                    const dadosLead = {
+                        nome: document.getElementById('lead-nome').value,
+                        whatsapp: document.getElementById('lead-whatsapp').value,
+                        email: document.getElementById('lead-email').value,
+                    };
+
+                    if (typeof window.salvarLead === 'function') {
+                        await window.salvarLead(dadosLead);
+                    }
+
+                    showToast("Cadastro realizado com sucesso! Bem-vinda à Maison.");
+                    leadForm.reset();
+                    toggleLeadModal();
+
+                } catch(error) {
+                    console.error("Erro no cadastro:", error);
+                    showToast("Ocorreu um erro. Tente novamente.");
+                } finally {
+                    btn.innerHTML = btnOriginalText;
+                    btn.disabled = false;
+                    lucide.createIcons();
+                }
+            });
+        }
+
+        /* --- LÓGICA DE E-COMMERCE (CARRINHO E WISHLIST) --- */
+        let cart = [];
+        window.wishlist = []; 
+        
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const emptyCartMsg = document.getElementById('empty-cart-msg');
+        const cartSubtotalEl = document.getElementById('cart-subtotal');
+        const checkoutOnlineBtn = document.getElementById('checkout-online-btn');
+        const cartBadge = document.getElementById('cart-badge');
+        const wishlistBadge = document.getElementById('wishlist-badge');
+        const cartCountHeader = document.getElementById('cart-count-header');
+
+        window.bindDynamicEvents = function() {
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const card = btn.closest('.product-card');
+                    const id = card.dataset.id;
+                    const name = card.dataset.name;
+                    const price = parseFloat(card.dataset.price);
+                    const img = card.dataset.img;
+                    const linkPagamento = card.dataset.link;
+                    
+                    let size = "Único"; 
+
+                    const existingItem = cart.find(item => item.id === id && item.size === size);
+                    
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({ id, name, price, img, size, linkPagamento, quantity: 1 });
+                    }
+
+                    updateCartUI();
+                    showToast(`<b>${name}</b> adicionado à sacola!`);
+                    
+                    if(cartBadge) {
+                        cartBadge.classList.add('scale-125');
+                        setTimeout(() => cartBadge.classList.remove('scale-125'), 300);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const card = btn.closest('.product-card');
+                    const id = card.dataset.id;
+                    const name = card.dataset.name;
+                    const price = parseFloat(card.dataset.price);
+                    const img = card.dataset.img;
+                    const linkPagamento = card.dataset.link;
+
+                    const icon = btn.querySelector('.heart-icon');
+                    const isAlreadySaved = window.wishlist.some(w => w.id === id);
+
+                    if (isAlreadySaved) {
+                        window.wishlist = window.wishlist.filter(w => w.id !== id);
+                        icon.classList.remove('fill-fabis-sale', 'text-fabis-sale');
+                        showToast("Removido dos desejos.");
+                    } else {
+                        window.wishlist.push({ id, name, price, img, linkPagamento });
+                        icon.classList.add('fill-fabis-sale', 'text-fabis-sale');
+                        showToast("Salvo nos desejos!");
+                        
+                        if(wishlistBadge) {
+                            wishlistBadge.classList.add('scale-125');
+                            setTimeout(() => wishlistBadge.classList.remove('scale-125'), 300);
+                        }
+                    }
+                    updateWishlistUI();
+                });
+            });
+        };
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (totalItems > 0) {
+                if(cartBadge) {
+                    cartBadge.classList.remove('hidden');
+                    cartBadge.textContent = totalItems;
+                }
+            } else {
+                if(cartBadge) cartBadge.classList.add('hidden');
+            }
+
+            if(cartCountHeader) cartCountHeader.textContent = `(${totalItems} itens)`;
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            if(cartSubtotalEl) cartSubtotalEl.textContent = subtotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            if (cart.length > 0) {
+                if(checkoutOnlineBtn) {
+                    checkoutOnlineBtn.removeAttribute('disabled');
+                    checkoutOnlineBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            } else {
+                if(checkoutOnlineBtn) {
+                    checkoutOnlineBtn.setAttribute('disabled', 'true');
+                    checkoutOnlineBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        }
+
+        function renderCart() {
+            if (cart.length === 0) {
+                if(cartItemsContainer) cartItemsContainer.innerHTML = '';
+                if(cartItemsContainer && emptyCartMsg) cartItemsContainer.appendChild(emptyCartMsg);
+                if(emptyCartMsg) emptyCartMsg.classList.remove('hidden');
+                return;
+            }
+
+            if(emptyCartMsg) emptyCartMsg.classList.add('hidden');
+            if(cartItemsContainer) cartItemsContainer.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                const itemHTML = `
+                <div class="flex gap-4 group bg-white p-3 md:p-4 rounded-sm shadow-sm border border-fabis-sand/50 animate-slide-in-right" style="animation-delay: ${index * 0.05}s; opacity:0;">
+                    <div class="w-20 h-28 bg-fabis-sand overflow-hidden flex-shrink-0 rounded-sm">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between py-1">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="font-serif text-fabis-dark text-[13px] md:text-sm leading-tight">${item.name}</h4>
+                                <button onclick="removeFromCart(${index})" class="text-fabis-muted hover:text-fabis-sale transition-colors p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                            <p class="text-[9px] md:text-[10px] text-fabis-muted uppercase tracking-widest mt-1">Tam: ${item.size}</p>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <div class="flex items-center border border-fabis-sand bg-fabis-light rounded-sm">
+                                <button onclick="changeQuantity(${index}, -1)" class="w-7 h-7 flex items-center justify-center hover:bg-fabis-sand transition-colors active:bg-fabis-gold/20">-</button>
+                                <span class="text-xs w-6 text-center font-medium">${item.quantity}</span>
+                                <button onclick="changeQuantity(${index}, 1)" class="w-7 h-7 flex items-center justify-center hover:bg-fabis-sand transition-colors active:bg-fabis-gold/20">+</button>
+                            </div>
+                            <span class="text-[13px] md:text-sm tracking-wider font-bold text-fabis-dark">${(item.price * item.quantity).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
+                        </div>
+                    </div>
+                </div>
+                `;
+                if(cartItemsContainer) cartItemsContainer.insertAdjacentHTML('beforeend', itemHTML);
+            });
+            lucide.createIcons();
+        }
+
+        window.removeFromCart = function(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+            renderCart();
+            if(cart.length === 0 && isCheckoutOpen) toggleCheckout();
+        };
+
+        window.changeQuantity = function(index, delta) {
+            if (cart[index].quantity + delta > 0) {
+                cart[index].quantity += delta;
+                updateCartUI();
+                renderCart();
+            } else if (cart[index].quantity + delta === 0) {
+                removeFromCart(index);
+            }
+        };
+
+        /* --- WISHLIST UI --- */
+        function updateWishlistUI() {
+            if(window.wishlist.length > 0) {
+                if(wishlistBadge) {
+                    wishlistBadge.classList.remove('hidden');
+                    wishlistBadge.textContent = window.wishlist.length;
+                }
+            } else {
+                if(wishlistBadge) wishlistBadge.classList.add('hidden');
+            }
+            if(isWishlistOpen) renderWishlist();
+        }
+
+        function renderWishlist() {
+            const wishlistContainer = document.getElementById('wishlist-items-container');
+            const emptyWishMsg = document.getElementById('empty-wishlist-msg');
+            
+            if (window.wishlist.length === 0) {
+                if(wishlistContainer) wishlistContainer.innerHTML = '';
+                if(wishlistContainer && emptyWishMsg) wishlistContainer.appendChild(emptyWishMsg);
+                if(emptyWishMsg) emptyWishMsg.classList.remove('hidden');
+                return;
+            }
+
+            if(emptyWishMsg) emptyWishMsg.classList.add('hidden');
+            if(wishlistContainer) wishlistContainer.innerHTML = '';
+
+            window.wishlist.forEach((item, index) => {
+                const itemHTML = `
+                <div class="flex gap-4 group bg-white p-3 md:p-4 rounded-sm shadow-sm border border-fabis-sand/50 animate-slide-in-right" style="animation-delay: ${index * 0.05}s; opacity:0;">
+                    <div class="w-20 h-28 bg-fabis-sand overflow-hidden flex-shrink-0 rounded-sm">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between py-1">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="font-serif text-fabis-dark text-[13px] md:text-sm leading-tight">${item.name}</h4>
+                                <button onclick="removeFromWishlist(${index}, '${item.id}')" class="text-fabis-muted hover:text-fabis-sale transition-colors p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2 mt-2">
+                            <span class="text-[13px] md:text-sm tracking-wider font-bold text-fabis-dark">R$ ${(item.price).toFixed(2).replace('.',',')}</span>
+                            <button onclick="moveToCartFromWishlist(${index})" class="w-full bg-fabis-dark text-white text-[9px] uppercase tracking-widest py-2 rounded-sm active:bg-fabis-gold transition-colors font-medium flex justify-center items-center gap-1.5 shadow-md">
+                                <i data-lucide="shopping-bag" class="w-3 h-3"></i> Para a Sacola
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+                if(wishlistContainer) wishlistContainer.insertAdjacentHTML('beforeend', itemHTML);
+            });
+            lucide.createIcons();
+        }
+
+        window.removeFromWishlist = function(index, id) {
+            window.wishlist.splice(index, 1);
+            
+            const productCard = document.querySelector(`.product-card[data-id="${id}"]`);
+            if(productCard) {
+                const icon = productCard.querySelector('.heart-icon');
+                if(icon) icon.classList.remove('fill-fabis-sale', 'text-fabis-sale');
+            }
+            
+            updateWishlistUI();
+        };
+
+        window.moveToCartFromWishlist = function(index) {
+            const item = window.wishlist[index];
+            const size = "Único";
+            const existingItem = cart.find(c => c.id === item.id && c.size === size);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...item, size, quantity: 1 });
+            }
+            
+            updateCartUI();
+            showToast(`<b>${item.name}</b> foi para a sacola!`);
+            window.removeFromWishlist(index, item.id);
+        };
+
+        /* --- CHECKOUT FIREBASE + INFINITEPAY --- */
+        const submitCheckoutBtn = document.getElementById('submit-checkout-btn');
+        if(submitCheckoutBtn) {
+            submitCheckoutBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                
+                const form = document.getElementById('checkout-form');
+                if(!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                const dadosCliente = {
+                    nome: document.getElementById('chk-nome').value,
+                    whatsapp: document.getElementById('chk-whatsapp').value,
+                    email: document.getElementById('chk-email').value,
+                    cep: document.getElementById('chk-cep').value,
+                    endereco: document.getElementById('chk-endereco').value,
+                    numero: document.getElementById('chk-numero').value,
+                    complemento: document.getElementById('chk-complemento').value,
+                    bairro: document.getElementById('chk-bairro').value,
+                    cidade: document.getElementById('chk-cidade').value,
+                    estado: document.getElementById('chk-estado').value,
+                };
+
+                try {
+                    const textoOriginal = submitCheckoutBtn.innerHTML;
+                    submitCheckoutBtn.innerHTML = '<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Processando...';
+                    submitCheckoutBtn.disabled = true;
+                    lucide.createIcons();
+
+                    if (typeof window.salvarPedido === 'function') {
+                        await window.salvarPedido(cart, dadosCliente);
+                    }
+
+                    let linkFinal = LINK_GENERICO_INFINITEPAY;
+                    if (cart.length === 1 && cart[0].linkPagamento) {
+                        linkFinal = cart[0].linkPagamento;
+                    }
+
+                    showToast("Pedido registado! Redirecionando...");
+
+                    cart = [];
+                    updateCartUI();
+                    renderCart();
+                    
+                    setTimeout(() => {
+                        toggleCheckout(); 
+                        form.reset();     
+                        submitCheckoutBtn.innerHTML = textoOriginal;
+                        submitCheckoutBtn.disabled = false;
+                        lucide.createIcons();
+                        
+                        window.open(linkFinal, "_self"); 
+                    }, 1500);
+
+                } catch (error) {
+                    console.error("Erro ao processar pedido:", error);
+                    showToast("Erro ao finalizar pedido. Tente novamente.");
+                    submitCheckoutBtn.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i> Pagar com InfinitePay';
+                    submitCheckoutBtn.disabled = false;
+                    lucide.createIcons();
+                }
+            });
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            toast.className = 'toast bg-fabis-dark/95 backdrop-blur-md text-white px-5 md:px-6 py-3 md:py-4 rounded-sm shadow-2xl flex items-center gap-3 transform transition-all duration-500 translate-x-[120%] border border-fabis-sand/20';
+            toast.innerHTML = `
+                <i data-lucide="check" class="w-4 h-4 text-fabis-goldLight"></i>
+                <span class="text-[10px] md:text-[11px] uppercase tracking-widest font-medium">${message}</span>
+            `;
+            
+            if(container) container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.remove('translate-x-[120%]');
+                toast.classList.add('translate-x-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-x-0');
+                toast.classList.add('translate-x-[120%]');
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+
+        /* --- REVEAL ON SCROLL --- */
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => revealOnScroll.observe(el));
+
+    </script>
+</body>
+</html>
